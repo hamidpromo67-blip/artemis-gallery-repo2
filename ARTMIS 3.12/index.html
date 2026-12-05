@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="Artemis Gallery Casablanca — Showroom d'antiquités et d'objets d'art d'exception. Murano, cristal ciselé, porcelaine rare, toiles de maître, argenterie et luminaires précieux.">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/webp" sizes="512x512" href="images/favicon.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#97c0ba">
+  <title>Artemis Gallery • Showroom d'Art & Antiquités Casablanca</title>
+
+  <!-- Open Graph / Réseaux sociaux (WhatsApp, Instagram, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Artemis Gallery">
+  <meta property="og:title" content="Artemis Gallery • Showroom d'Art & Antiquités Casablanca">
+  <meta property="og:description"
+    content="Showroom d'antiquités et d'objets d'art d'exception à Casablanca : Murano, cristal ciselé, porcelaine rare, toiles de maître, argenterie et luminaires précieux.">
+  <meta property="og:image" content="https://i.postimg.cc/Hs9hpv7D/photo-2026-11-26-11-34-38-copy-2.jpg">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Artemis Gallery • Showroom d'Art & Antiquités Casablanca">
+  <meta name="twitter:description"
+    content="Showroom d'antiquités et d'objets d'art d'exception à Casablanca. Murano, cristal ciselé, porcelaine rare, toiles de maître, argenterie et luminaires précieux.">
+  <meta name="twitter:image" content="https://i.postimg.cc/Hs9hpv7D/photo-2026-11-26-11-34-38-copy-2.jpg">
+
+  <!-- Tailwind : CSS précompilé (voir tailwind.config.js) — plus de compilation dans le navigateur -->
+  <link rel="stylesheet" href="tailwind.css">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Préchargement haute priorité de la façade du showroom -->
+  <link rel="preload" as="image" href="images/artemis-gallery-facade.jpg"
+    fetchpriority="high">
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"
+    onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/lucide@latest';s.onload=function(){window.lucide&&window.lucide.createIcons()};document.head.appendChild(s)"></script>
+
+  <!-- Intro d'ouverture : affichée uniquement à la première entrée (pas à chaque actualisation) -->
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('artemis_intro_seen')) return;
+        sessionStorage.setItem('artemis_intro_seen', '1');
+      } catch (e) {}
+      var h = document.documentElement;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      h.classList.add('is-intro');
+      // Filet de sécurité : quoi qu'il arrive, le site se libère après 9 s
+      window.__introSafety = setTimeout(function () { h.classList.remove('is-intro'); window.dispatchEvent(new Event('intro:done')); }, 9000);
+    })();
+  </script>
+  <!-- Zoom désactivé (téléphone et PC) : pincement, double-tap, Ctrl + molette, Ctrl +/- -->
+  <script>
+    (function () {
+      var opts = { passive: false };
+      var stop = function (e) { e.preventDefault(); };
+      // iOS Safari : gestes de pincement
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) { document.addEventListener(t, stop, opts); });
+      // Pincement à deux doigts (Android / autres navigateurs tactiles)
+      document.addEventListener('touchmove', function (e) {
+        if ((e.touches && e.touches.length > 1) || (typeof e.scale === 'number' && e.scale !== 1)) e.preventDefault();
+      }, opts);
+      // PC : Ctrl + molette et pincement du pavé tactile
+      window.addEventListener('wheel', function (e) { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, opts);
+      // PC : Ctrl/Cmd + « + », « - », « 0 »
+      window.addEventListener('keydown', function (e) {
+        if (!(e.ctrlKey || e.metaKey)) return;
+        var k = e.key;
+        if (k === '+' || k === '-' || k === '=' || k === '_' || k === '0' || k === 'Add' || k === 'Subtract') e.preventDefault();
+      }, opts);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=10.0">
+</head>
+
+<body class="min-h-screen bg-[#97c0ba] text-[#121816] selection:bg-[#2F645E] selection:text-white">
+
+  <!-- INTRO : images des rubriques en morphing au centre (fond blanc → vert showroom) -->
+  <div id="introOverlay" class="intro-overlay" aria-hidden="true">
+    <!-- Fenêtre plein écran pilotée par le JS ; un calque <img> par image est créé (et pré-décodé) par script.js -->
+    <div class="intro-frame"></div>
+  </div>
+
+  <div class="quick-nav">
+    <button id="quickNavToggle" class="quick-nav-toggle" type="button" aria-label="Ouvrir la navigation"
+      aria-controls="quickNavMenu" aria-expanded="false">
+      <i data-lucide="menu" class="qn-icon-menu" aria-hidden="true"></i>
+      <i data-lucide="x" class="qn-icon-close" aria-hidden="true"></i>
+    </button>
+    <nav id="quickNavMenu" class="quick-nav-menu" aria-label="Navigation rapide" aria-hidden="true">
+      <button type="button" class="quick-nav-link" data-quick-nav="contact">Contact</button>
+      <button type="button" class="quick-nav-link" data-quick-nav="about">À propos</button>
+      <a class="quick-nav-link" data-quick-nav="location" href="https://maps.app.goo.gl/LqKBBTTtpp5o5nDy6?g_st=iw" target="_blank" rel="noopener noreferrer"
+        aria-label="Localisation : ouvrir dans Google Maps">Localisation</a>
+    </nav>
+  </div>
+
+  <!-- ==========================================================================
+       1. HERO : FAÇADE DU MAGASIN AU MAROC (CASABLANCA) & CADRES CLIQUABLES
+          COMMENCE DIRECTEMENT À TOP: 0 SANS AUCUNE BARRE SUPÉRIEURE
+       ========================================================================== -->
+  <section id="heroSection" class="hero-section">
+    <div class="hero-photo-wrapper">
+      <div class="hero-photo">
+        <!-- Photo du Showroom de Casablanca (Maroc) -->
+        <img id="storePhoto" src="images/artemis-gallery-facade.jpg"
+          onerror="this.onerror=null;this.src='https://i.postimg.cc/Hs9hpv7D/photo-2026-11-26-11-34-38-copy-2.jpg';"
+          alt="Artemis Gallery — Façade du Showroom Casablanca" fetchpriority="high" decoding="sync" loading="eager"
+          draggable="false" />
+      </div>
+    </div>
+
+    <!-- Carousel positioned in the open space beside the storefront on desktop -->
+    <section id="rubriquesSection" class="rubriques-section">
+      <div class="rubriques-track-wrap">
+        <div id="casiersTrack" class="casier-stage" aria-label="Carrousel des 5 rubriques" role="region"></div>
+      </div>
+      <!-- Carte « Nouveautés » : sous le carrousel (créée par script.js) -->
+      <div id="nouveautesSlot" class="nouveautes-slot"></div>
+    </section>
+  </section>
+
+  <!-- ==========================================================================
+       2. FOOTER DU SHOWROOM (VERSION TÉLÉPHONE : NAVBARS DIRECTES SANS MENU TOGGLE)
+       ========================================================================== -->
+  <footer id="siteFooter" class="site-footer" aria-label="Navigation showroom">
+    <div class="footer-artwork">
+      <nav class="footer-nav-menu" aria-label="Navigation">
+        <button type="button" class="footer-nav-link" data-quick-nav="contact" onclick="openContactPage()">Contact</button>
+        <button type="button" class="footer-nav-link" data-quick-nav="about" onclick="openAboutPage()">À propos</button>
+        <a class="footer-nav-link" data-quick-nav="location" href="https://maps.app.goo.gl/LqKBBTTtpp5o5nDy6?g_st=iw" target="_blank" rel="noopener noreferrer"
+          aria-label="Localisation : ouvrir dans Google Maps">Localisation</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       3. MODALE PLEIN ÉCRAN : CATALOGUES D'EXPOSITION (SANS E-COMMERCE)
+       ========================================================================== -->
+  <div id="collectionModal" class="catalogue-page fixed inset-0 z-50 hidden overflow-y-auto no-scrollbar">
+
+    <div class="sticky top-0 z-10 catalogue-page bg-[#F7F5F0]/95">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-14 sm:h-16 md:h-20 flex items-center justify-between">
+        <h2 id="modalCategoryHeading" class="text-sm sm:text-xl md:text-2xl tracking-tight uppercase text-[#121816] whitespace-nowrap">
+          MURANO
+        </h2>
+
+        <button onclick="closeCollectionModal()" aria-label="Fermer"
+          class="catalogue-close relative w-10 h-10 flex items-center justify-center cursor-pointer transition-colors text-[#121816]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <main
+      class="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 pt-6 pb-16 min-h-[calc(100vh-80px)] flex flex-col justify-center">
+      <div id="modalProductsGrid" class="w-full space-y-12 sm:space-y-16 md:space-y-20"></div>
+    </main>
+
+  </div>
+
+  <!-- Indicateur vertical de progression minimaliste pour les rubriques multi-produits (Positionné dans le body pour rester strictement fixe à l'écran) -->
+  <div id="verticalReelTracker" class="vertical-reel-tracker hidden" aria-hidden="true">
+    <div class="reel-count-roller" id="reelCountRoller">
+      <div class="reel-digit-column" id="reelTensColumn">
+        <span class="reel-digit-slot is-current">0</span>
+      </div>
+      <div class="reel-digit-column" id="reelUnitsColumn">
+        <span class="reel-digit-slot is-current">1</span>
+      </div>
+    </div>
+    <div class="reel-progress-track" id="reelProgressTrack" title="Naviguer dans les pièces">
+      <div class="reel-progress-thumb" id="reelProgressThumb"></div>
+    </div>
+    <span class="reel-count-total" id="reelCountTotal">05</span>
+  </div>
+
+  <!-- ==========================================================================
+       4. MODALE PLEIN ÉCRAN : CONTACT & GALERIE CASABLANCA
+       ========================================================================== -->
+  <div id="contactPage" class="catalogue-page fixed inset-0 z-50 hidden overflow-y-auto no-scrollbar">
+
+    <div class="sticky top-0 z-10 catalogue-page bg-[#F7F5F0]/95">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 md:h-20 flex items-center justify-between">
+        <h2 class="text-xl sm:text-xl md:text-2xl tracking-tight uppercase text-[#121816]">
+          Contact
+        </h2>
+
+        <button onclick="closeContactPage()" aria-label="Fermer"
+          class="catalogue-close relative w-10 h-10 flex items-center justify-center cursor-pointer transition-colors text-[#121816]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <main class="contact-main flex items-center justify-center px-4 sm:px-6 py-10 sm:py-16">
+      <ul class="grid grid-cols-1 gap-y-6 lg:gap-y-8 w-fit max-w-full">
+        <li class="page-reveal-line reveal-delay-1">
+          <a href="mailto:Nadia.elamrani@artemisgallery.ma"
+            class="contact-item-link flex items-center gap-3.5 sm:gap-4 text-base sm:text-lg tracking-tight text-[#121816] hover:text-[#2F645E] transition-colors">
+            <i data-lucide="mail" stroke-width="1.5" class="w-5 h-5 shrink-0 text-[#2F645E]"></i>
+            <span class="min-w-0 break-words">Nadia.elamrani@artemisgallery.ma</span>
+          </a>
+        </li>
+        <li class="page-reveal-line reveal-delay-2">
+          <div class="contact-item-link flex items-center gap-3.5 sm:gap-4 text-base sm:text-lg tracking-tight text-[#121816]">
+            <i data-lucide="phone" stroke-width="1.5" class="w-5 h-5 shrink-0 text-[#2F645E]"></i>
+            <div class="contact-phones flex flex-wrap items-center gap-x-2 gap-y-1">
+              <a href="tel:+212661134974" class="contact-phone-link whitespace-nowrap hover:text-[#2F645E] transition-colors">+212 6 61 13 49 74</a>
+              <span aria-hidden="true" class="contact-phone-sep text-[#2F645E]" style="display:inline-block;margin:0 clamp(0.5rem,1.5vw,0.85rem);">/</span>
+              <a href="tel:+212664048822" class="contact-phone-link whitespace-nowrap hover:text-[#2F645E] transition-colors">+212 6 64 04 88 22</a>
+            </div>
+          </div>
+        </li>
+        <li class="page-reveal-line reveal-delay-3">
+          <a href="https://www.instagram.com/artemis_gallery_casablanca/" target="_blank" rel="noopener noreferrer"
+            class="contact-item-link flex items-center gap-3.5 sm:gap-4 text-base sm:text-lg tracking-tight text-[#121816] hover:text-[#2F645E] transition-colors">
+            <svg class="w-5 h-5 shrink-0 text-[#2F645E]" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle>
+            </svg>
+            <span class="min-w-0">@artemis_gallery_casablanca</span>
+          </a>
+        </li>
+      </ul>
+    </main>
+
+  </div>
+
+  <!-- ==========================================================================
+       5. MODALE PLEIN ÉCRAN : À PROPOS D'ARTEMIS GALLERY
+       ========================================================================== -->
+  <div id="aboutPage" class="catalogue-page fixed inset-0 z-50 hidden overflow-y-auto no-scrollbar">
+
+    <div class="sticky top-0 z-10 catalogue-page bg-[#F7F5F0]/95">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 md:h-20 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl md:text-2xl tracking-tight uppercase text-[#121816]">
+          À propos
+        </h2>
+
+        <button onclick="closeAboutPage()" aria-label="Fermer"
+          class="catalogue-close relative w-10 h-10 flex items-center justify-center cursor-pointer transition-colors text-[#121816]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <main class="about-text-main">
+      <div class="about-copy">
+        <h3 class="page-reveal-line reveal-delay-1 text-3xl sm:text-4xl leading-tight tracking-tight text-[#121816]">
+          Artemis Gallery</h3>
+        <p class="about-description page-reveal-line reveal-delay-2 text-[14px] sm:text-base leading-relaxed text-[#7A756D]">
+          ARTEMIS Gallery est un lieu unique de découverte, d'Antiquités et d'Objets rares: Tableaux, Cristal,
+          Argenterie, Porcelaine, Bronzes, Luminaires, Meubles et&nbsp;Curiosités.
+        </p>
+        <p class="about-description page-reveal-line reveal-delay-3 text-[14px] sm:text-base leading-relaxed text-[#7A756D]">
+          Situé dans le quartier historique de Palmiers à Casablanca, il vous accueille, dans un cadre convivial, du
+          lundi au samedi, de 10h à 14h &amp; de 16h à 20h.
+        </p>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ==========================================================================
+       6. MODALE PLEIN ÉCRAN : NOUVEAUTÉS & CARNET PRIVÉ
+       ========================================================================== -->
+  <div id="nouveautesPage" class="catalogue-page fixed inset-0 z-50 hidden overflow-y-auto no-scrollbar">
+
+    <div class="sticky top-0 z-10 catalogue-page bg-[#F7F5F0]/95">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 md:h-20 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl md:text-2xl tracking-tight uppercase text-[#121816]">
+          Nouveautés
+        </h2>
+
+        <button onclick="closeNouveautesPage()" aria-label="Fermer"
+          class="catalogue-close relative w-10 h-10 flex items-center justify-center cursor-pointer transition-colors text-[#121816]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <main class="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 sm:px-6 py-10 sm:py-16">
+      <div class="w-full max-w-sm text-center">
+
+        <h3 class="page-reveal-line reveal-delay-1 text-3xl sm:text-4xl leading-tight tracking-tight text-[#121816]">
+          Soyez le premier<br class="hidden sm:block" /> informé
+        </h3>
+        <p
+          class="page-reveal-line reveal-delay-2 mt-3 text-[13px] sm:text-sm leading-relaxed text-[#7A756D] max-w-[22rem] mx-auto">
+          Recevez en avant-première nos nouvelles acquisitions et pièces rares d'époque.
+        </p>
+
+        <form id="newsForm" novalidate class="page-reveal-line reveal-delay-3 mt-10 text-left">
+          <div id="newsField" class="relative border-b border-[#DDD7CC] transition-colors duration-300">
+            <label for="newsEmail"
+              class="absolute left-0 top-3 text-[14px] text-[#8A857B] uppercase tracking-tight transition-all duration-200 pointer-events-none">
+              Votre adresse e-mail
+            </label>
+            <input id="newsEmail" name="email" type="email" required autocomplete="email" inputmode="email"
+              class="w-full bg-transparent pt-6 pb-3 pr-11 text-base text-[#121816] focus:outline-none" />
+            <!-- Honeypot anti-spam transparent pour l'utilisateur -->
+            <input type="text" name="_art_hp_check" id="newsHp"
+              style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" tabindex="-1" autocomplete="off"
+              aria-hidden="true" />
+            <button id="newsSubmit" type="submit" aria-label="S'inscrire"
+              class="absolute right-0 bottom-2.5 w-8 h-8 rounded-full flex items-center justify-center text-[#121816] cursor-pointer transition-all duration-200 hover:translate-x-0.5">
+              <i data-lucide="arrow-right" class="w-[18px] h-[18px]"></i>
+            </button>
+          </div>
+          <p id="newsMsg" role="status" aria-live="polite"
+            class="mt-3 min-h-[1.1rem] text-[12px] tracking-tight text-[#7A756D]"></p>
+        </form>
+
+        <div id="newsSuccess" class="hidden flex-col items-center gap-4 py-2">
+          <div class="w-14 h-14 rounded-full border border-[#121816] flex items-center justify-center news-pop">
+            <i data-lucide="check" class="w-6 h-6 text-[#121816]"></i>
+          </div>
+          <p id="newsSuccessMsg" class="text-[13px] sm:text-sm leading-relaxed text-[#7A756D] max-w-[20rem]"></p>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Librairie d'animations GSAP (local avec secours CDN) -->
+  <script src="gsap.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
+
+  <!-- Centre la carte du carrousel entre le bord gauche de l'écran et la façade du magasin -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function update() {
+        var photo = document.querySelector('.hero-photo');
+        var wrap = document.querySelector('.hero-photo-wrapper');
+        if (!photo || !wrap || window.innerWidth < 768) { root.style.removeProperty('--hero-photo-left'); return; }
+        var left = wrap.clientWidth - photo.offsetWidth;
+        if (left > 0) root.style.setProperty('--hero-photo-left', left + 'px');
+      }
+      var img = document.getElementById('storePhoto');
+      if (img && !img.complete) img.addEventListener('load', update);
+      window.addEventListener('resize', update);
+      window.addEventListener('load', update);
+      if (window.ResizeObserver) {
+        var photo = document.querySelector('.hero-photo');
+        if (photo) new ResizeObserver(update).observe(photo);
+      }
+      update();
+    })();
+  </script>
+
+  <!-- Script principal d'application -->
+  <!-- Three.js (rendu WebGL du carrousel de l'accueil). Version figée ; si le chargement échoue, le rendu classique est conservé. -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js?v=8.6" defer></script>
+</body>
+
+</html>
